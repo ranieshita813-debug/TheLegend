@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build and tooling
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# sc2elf artifacts
+sc2elf_out
+sc2elf_out.apk
+*.apk
+*.S
+*.o
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

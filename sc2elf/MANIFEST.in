@@ -1,0 +1,6 @@
+include README.md
+include CHANGELOG.md
+include Makefile
+include pyproject.toml
+recursive-include tests *.py
+recursive-include examples *.sh

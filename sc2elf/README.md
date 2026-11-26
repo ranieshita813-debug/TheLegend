@@ -191,7 +191,7 @@ missing, so the suite runs everywhere.
 
 ## Limitations
 
-- **APK output is a packaging container, not an installable app.** `classes.dex` is a placeholder. A real APK needs a DEX compiled with d8, a JNI or exec launcher for the native payload, and a signature from `apksigner`.
+- **APK output is an installable container.** The package is signed (signature schemes v1, v2 and v3 via `apksigner`), zip-aligned, and carries a compiled binary `AndroidManifest.xml` plus the native payload under `lib/arm64-v8a/`. There is no `classes.dex` (the `d8` DEX compiler is not a hard dependency), so installing succeeds but running the payload still needs a DEX/JNI launcher — re-sign with your own key for publishing.
 - **Auto-detection is heuristic.** A hex-only string is always read as hex, so base64 such as `AAAA` needs `-f base64`.
 - **Linux only.** Builds target Linux ELF. APK packaging targets Android arm64.
 

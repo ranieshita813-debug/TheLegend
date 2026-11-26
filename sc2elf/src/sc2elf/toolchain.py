@@ -14,7 +14,17 @@ from sc2elf.errors import Sc2ElfError
 log = logging.getLogger(__name__)
 
 REQUIRED_TOOLS = ("clang",)
-OPTIONAL_TOOLS = ("ld.lld", "llvm-objdump", "objdump", "llvm-strip", "strip", "apksigner")
+OPTIONAL_TOOLS = (
+    "ld.lld",
+    "llvm-objdump",
+    "objdump",
+    "llvm-strip",
+    "strip",
+    "apksigner",
+    "aapt2",
+    "zipalign",
+    "openssl",
+)
 
 
 def which(*names: str) -> Optional[str]:

@@ -52,7 +52,11 @@ def report_build(result: BuildResult) -> None:
 
 def report_apk(apk: ApkResult) -> None:
     ui.success(f"Built APK {apk.path}")
-    ui.result([f"{_plural_bytes(apk.size)} · aarch64 container"])
+    lines = [
+        f"{_plural_bytes(apk.size)} · aarch64 container · "
+        f"{'signed (v1+v2+v3)' if apk.signed else 'unsigned'}",
+    ]
+    ui.result(lines)
     for message in apk.warnings:
         ui.warn(message)
 
